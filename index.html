@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgentTrust — AI Agent Security & Trust Scanner</title>
+  <script src="https://tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased">
+
+  <!-- Header -->
+  <header class="border-b border-slate-800 bg-slate-900/80 sticky top-0 z-10">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div>
+        <h1 class="text-xl font-bold text-emerald-400">🛡️ AgentTrust <span class="text-slate-400 font-normal text-sm"></span></h1>
+        <p class="text-xs text-slate-400">Before AI Agents Trust Each Other, They Must Verify Each Other.</p>
+      </div>
+      <span class="text-xs bg-emerald-950 text-emerald-300 border border-emerald-700 px-2.5 py-1 rounded-full">Open Agentic Web v0.3</span>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-8 space-y-8">
+
+    <!-- Scanner Box -->
+    <section class="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-lg">
+      <h2 class="text-lg font-semibold mb-2">🔍 Agent Trust & Manifest Scanner</h2>
+      <p class="text-sm text-slate-400 mb-4">Enter any Open Agentic Website URL to inspect its manifest, permissions, CORS headers, and security signals.</p>
+      
+      <div class="flex flex-col sm:flex-row gap-3">
+        <input id="targetUrl" type="url" placeholder="https://example.com or http://127.0.0.1:8080" 
+               class="flex-1 bg-slate-950 border border-slate-700 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500" />
+        <button id="scanBtn" class="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-semibold px-6 py-2.5 rounded-lg text-sm transition cursor-pointer">
+          Scan Agent
+        </button>
+      </div>
+      <p id="scanStatus" class="text-xs text-slate-400 mt-2"></p>
+    </section>
+
+    <!-- Results Grid (Hidden until scan) -->
+    <section id="resultsSection" class="hidden space-y-6">
+      
+      <!-- Top Summary Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+          <div class="text-xs text-slate-400 uppercase">Agent Identity</div>
+          <div id="resName" class="text-lg font-bold text-white mt-1">—</div>
+          <div id="resDomain" class="text-xs text-emerald-400 mt-1">—</div>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+          <div class="text-xs text-slate-400 uppercase">Risk Assessment</div>
+          <div id="resRisk" class="text-lg font-bold text-amber-400 mt-1">—</div>
+          —</div>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="text-xs text-slate-400 uppercase">Trust Passport</div>
+            <div class="text-xs text-slate-400 mt-1">Evidence-backed JSON report</div>
+          </div>
+          <button id="downloadPassportBtn" class="mt-3 bg-slate-800 hover:bg-slate-700 text-emerald-400 border border-slate-700 text-xs font-medium py-2 px-3 rounded-lg transition cursor-pointer">
+            ⬇️ Download JSON Passport
+          </button>
+        </div>
+      </div>
+
+      <!-- Permission Firewall & Malicious Signals -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+          <h3 class="text-sm font-semibold text-emerald-400 mb-3">🧱 Permission Firewall</h3>
+          <ul id="firewallList" class="space-y-2 text-xs text-slate-300"></ul>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+          <h3 class="text-sm font-semibold text-rose-400 mb-3">🚨 Security & Risk Indicators</h3>
+          <ul id="riskList" class="space-y-2 text-xs text-slate-300"></ul>
+        </div>
+      </div>
+
+      <!-- Raw Evidence -->
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+        <h3 class="text-sm font-semibold text-slate-300 mb-2">📄 Generated Trust Passport (JSON)</h3>
+        <pre id="jsonOutput" class="bg-slate-950 p-4 rounded-lg text-xs text-emerald-300 overflow-x-auto border border-slate-800"></pre>
+      </div>
+    </section>
+
+    <!-- Open Agentic Web Assistant Mount Point -->
+    <section id="agentic-assistant-section" class="bg-slate-900 border border-slate-800 rounded-xl p-6">
+      <h2 class="text-lg font-semibold mb-1">🤖 Ask AgentTrust Security Auditor</h2>
+      <p class="text-xs text-slate-400 mb-4">Other agents or visitors can ask AgentTrust to audit any URL or explain permissions. Configure your own LLM key below.</p>
+      <div id="agent-chat-root"></div>
+    </section>
+
+  </main>
+
+  <script type="module" src="./site-actions.js"></script>
+</body>
+</html>

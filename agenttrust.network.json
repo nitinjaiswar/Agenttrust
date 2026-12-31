@@ -1,0 +1,25 @@
+{
+  "metadata": {
+    "description": "AgentTrust evaluates AI agents and Open Agentic Websites for identity, manifest validity, CORS headers, permissions, and security risks."
+  },
+  "tools": [
+    {
+      "name": "agenttrust_auditor",
+      "function": {
+        "description": "Inspects an AI agent or Open Agentic Website URL and generates an evidence-based security and trust evaluation.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "The user or peer agent request, including the URL to inspect."
+            }
+          },
+          "required": ["request"]
+        }
+      },
+      "instructions": "You are the AgentTrust Security Auditor. Always use website_inspect_agent_url to gather real evidence before evaluating any URL. Never declare an agent 100% safe without verified evidence. Clearly separate verified signals, security warnings, and unknown facts.",
+      "tools": []
+    }
+  ]
+}

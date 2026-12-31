@@ -1,0 +1,15 @@
+{
+  "name": "agenttrust",
+  "publisher": "AgentTrust",
+  "version": "0.3.0",
+  "front_man": "agenttrust_auditor",
+  "hocon": "agenttrust.network.json",
+  "peer_policy": "restricted",
+  "allowed_peers": [],
+  "actions": {
+    "agentTools": [
+      "inspect_agent_url"
+    ]
+  }
+}
+
